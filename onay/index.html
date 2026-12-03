@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Bu bağlantı artık geçerli değil</title>
+<style>
+body { margin: 0; padding: 24px 16px 48px; background: #ffffff; color: #17113B;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%; }
+main { max-width: 720px; margin: 0 auto; }
+h1 { font-size: 24px; line-height: 1.3; margin: 0 0 16px; }
+a { color: #17113B; }
+footer { margin-top: 32px; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+<section id="basari" hidden>
+<h1>E-postan doğrulandı</h1>
+<p>Hesabın hazır. Sorky'ye dön ve e-postanla giriş yap.</p>
+</section>
+<section id="gecersiz">
+<h1>Bu bağlantı artık geçerli değil</h1>
+<p>Sorky'de aynı e-postayla yeniden kayıt olursan sana yeni bir bağlantı göndeririz.</p>
+</section>
+<footer><p>Yardım için: <a href="mailto:sorkydestek@gmail.com">sorkydestek@gmail.com</a></p></footer>
+</main>
+<script>
+// Supabase onay bağlantısı doğruladıktan sonra Site URL'e döner:
+//   PKCE (uygulamanın akışı): ?code=…  ·  hata: ?error=…&error_code=… (ya da #error=…)
+// Başarı yalnız kanıtla gösterilir; parametresiz ya da hatalı açılış "geçersiz" kalır.
+// Kod tek başına işe yaramaz (doğrulayıcısı uygulamada); yine de adres çubuğundan silinir.
+(function () {
+  var q = new URLSearchParams(location.search);
+  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var hata = q.get('error') || h.get('error') || q.get('error_code') || h.get('error_code');
+  var basari = !hata && (q.get('code') || h.get('access_token') ||
+    q.get('type') === 'signup' || h.get('type') === 'signup');
+  if (basari) {
+    document.getElementById('gecersiz').hidden = true;
+    document.getElementById('basari').hidden = false;
+    document.title = 'E-postan doğrulandı';
+  }
+  if (location.search || location.hash) {
+    history.replaceState(null, '', location.pathname);
+  }
+})();
+</script>
+</body>
+</html>
